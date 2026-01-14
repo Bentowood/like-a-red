@@ -5,20 +5,18 @@ def validate_input():
                     GET – retrieve the value of a variable
                     UNSET – reset a variable to its default value (NULL)
                     NUMEQUALTO – check how many variables have a given value
-                    END – terminate the process
+                    END – terminate the process \n
                     """
-
-    while True:
         
-        command = input(f"Choose an option: SET, GET, UNSET, NUMEQUALTO, or END: \n {instructions}")
+    command = input(f"Choose an option: SET, GET, UNSET, NUMEQUALTO, or END: \n {instructions}")
 
-        split_command = command.split()
-        command = split_command[0]
+    split_command = command.split()
+    command = split_command[0]
 
-        if command in options:
-            return command, split_command
-    
-        {instructions}
+    if command in options:
+        return command, split_command
+
+    {instructions}
 
 def redis():
     variables = {}
@@ -26,6 +24,9 @@ def redis():
     while True:
         command, split_command = validate_input()
 
+        if command == "END":
+            print(f"Thank you for participating!\n")
+            return False
 
         name = split_command[1]
         
@@ -33,32 +34,26 @@ def redis():
             value = None
         elif 2 > len(split_command):
             value = None
+        elif 1 > len(split_command):
+            value = None
         else:
             value = split_command[2]            
 
 
         if command == "SET":
-            # name = input(f"Variable name: ")
-            # value = input(f"Value: ")
-
             variables[name] = value
+            print(f"Value successfully assigned to variable.\n")
 
         elif command == "GET":
-            # name = input(f"Variable name: ")
             value = variables.get(name)
-            print(f"The value assigned to {name} is {name} = {value}")
+            print(f"The value assigned to {name} is {value}\n")
 
         elif command == "UNSET":
-            # name = input(f"Variable name: ")
             variables.pop(name, None)
 
         elif command == "NUMEQUALTO":
-            # value = input(f"Value to count: ")
             count_value = list(variables.values()).count(value)
-            print(f"There are {count_value} variables with this value")
-
-        elif command == "END":
-            return False
+            print(f"There are {count_value} variables with this value\n")
         
 redis()
 
